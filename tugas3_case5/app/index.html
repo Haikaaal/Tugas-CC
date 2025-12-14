@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .todo-item.completed {
+            opacity: 0.7;
+            text-decoration: line-through;
+        }
+        .stats-card {
+            transition: transform 0.2s;
+        }
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        .activity-log {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <h1 class="navbar-brand mb-0">
+                <i class="fas fa-tasks me-2"></i>Todo Dashboard
+            </h1>
+            <span class="badge bg-light text-dark" id="lastUpdate">Loading...</span>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card stats-card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="text-primary mb-2">
+                            <i class="fas fa-list-ul fa-2x"></i>
+                        </div>
+                        <h3 class="mb-0" id="totalTodos">0</h3>
+                        <small class="text-muted">Total Todos</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="text-success mb-2">
+                            <i class="fas fa-check-circle fa-2x"></i>
+                        </div>
+                        <h3 class="mb-0" id="completedTodos">0</h3>
+                        <small class="text-muted">Completed</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="text-warning mb-2">
+                            <i class="fas fa-clock fa-2x"></i>
+                        </div>
+                        <h3 class="mb-0" id="pendingTodos">0</h3>
+                        <small class="text-muted">Pending</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="text-info mb-2">
+                            <i class="fas fa-chart-pie fa-2x"></i>
+                        </div>
+                        <h3 class="mb-0" id="completionRate">0%</h3>
+                        <small class="text-muted">Completion Rate</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Todo Management -->
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-tasks me-2"></i>Todo Management
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Add Todo Form -->
+                        <form id="todoForm" class="mb-4">
+                            <div class="input-group">
+                                <input type="text" id="todoTitle" class="form-control" placeholder="Enter new todo..." required>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-plus me-1"></i>Add Todo
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Todo List -->
+                        <div id="todoList" class="list-group">
+                            <!-- Todos will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Sidebar -->
+            <div class="col-md-4">
+                <!-- API Info -->
+                <div class="card shadow-sm mb-3">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0">
+                            <i class="fas fa-code me-2"></i>API Endpoints
+                        </h6>
+                    </div>
+                    <div class="card-body p-3">
+                        <small class="text-muted">
+                            <div class="mb-1"><code>GET /api/todos</code> - List all</div>
+                            <div class="mb-1"><code>POST /api/todos</code> - Create</div>
+                            <div class="mb-1"><code>PUT /api/todos/{id}</code> - Update</div>
+                            <div class="mb-1"><code>DELETE /api/todos/{id}</code> - Delete</div>
+                            <div><code>GET /api/stats</code> - Statistics</div>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
